@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calendario HAF</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" href="reset_style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="responsive_style.css" />
+
+    <link
+      rel="shortcut icon"
+      href="assets/img/icon_new.png"
+      type="image/x-icon"
+    />
+
+    <script src="app-login-redirect.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ✅ MODAL OVERLAY (Room Details) -->
+    <div id="roomModal" class="room-modal" aria-hidden="true">
+      <div class="room-modal__backdrop" data-close="true"></div>
+
+      <div class="room-modal__panel" role="dialog" aria-modal="true">
+        <button
+          class="room-modal__close"
+          type="button"
+          aria-label="Cerrar"
+          data-close="true"
+        >
+          ✕
+        </button>
+
+        <div id="roomModalSlot" class="room-modal__slot"></div>
+      </div>
+    </div>
+
+    <div class="app">
+      <div class="controls">
+        <div class="controls-left">
+          <button
+            type="button"
+            class="btn-today-top"
+            onclick="goToday()"
+            aria-label="Ir a hoy"
+          >
+            Hoy
+          </button>
+
+          <div class="date-nav">
+            <button
+              type="button"
+              onclick="changeDay(-1)"
+              aria-label="Día anterior"
+            >
+              ⬅
+            </button>
+
+            <div class="date-input-wrap">
+              <input
+                type="text"
+                id="dateInput"
+                class="flatpickr-input"
+                inputmode="numeric"
+                placeholder="YYYY-MM-DD"
+              />
+            </div>
+
+            <button
+              type="button"
+              onclick="changeDay(1)"
+              aria-label="Día siguiente"
+            >
+              ➡
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-center">
+          <!-- DESKTOP -->
+          <div class="top-tools">
+            <button
+              type="button"
+              class="pdf desktop-action desktop-report-btn"
+              onclick="exportPDF()"
+            >
+              Reporte del día
+            </button>
+
+            <button
+              id="btnWhatsappTop"
+              class="whatsapp desktop-action desktop-whatsapp-btn"
+              style="display: none;"
+            >
+              Enviar WhatsApp
+            </button>
+
+            <div
+              class="view-filter-box view-filter-box--desktop"
+              role="group"
+              aria-label="Vista del calendario"
+            >
+              <div class="view-filter-label">
+                <i class="fa-solid fa-filter"></i>
+                <span>Vista del calendario</span>
+              </div>
+
+              <div class="view-switch view-switch--desktop" role="tablist">
+                <button type="button" class="view-btn active" data-view="day">
+                  Día
+                </button>
+
+                <button type="button" class="view-btn" data-view="week">
+                  Semana
+                </button>
+
+                <button type="button" class="view-btn" data-view="month">
+                  Mes
+                </button>
+              </div>
+            </div>
+
+            <div class="search-bar search-bar--top">
+              <i class="fa-solid fa-magnifying-glass search-bar__icon"></i>
+
+              <input
+                type="text"
+                id="reservationSearch"
+                class="reservation-search"
+                placeholder="Buscar huésped, habitación, teléfono o tipo..."
+                autocomplete="off"
+              />
+
+              <button
+                type="button"
+                id="clearReservationSearch"
+                class="search-bar__clear"
+                aria-label="Limpiar búsqueda"
+                title="Limpiar búsqueda"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <a
+              class="btn-manual btn-manual-desktop"
+              href="pdf/MANUAL DE USO CALENDARIO HAF.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-solid fa-book"></i>
+              <span>Manual</span>
+            </a>
+          </div>
+
+          <!-- MOBILE / TABLET PEQUEÑA -->
+          <div class="mobile-tools">
+            <details class="control-dropdown view-dropdown">
+              <summary class="dropdown-trigger" aria-label="Cambiar vista">
+                <i class="fa-solid fa-calendar-days"></i>
+              </summary>
+
+              <div
+                class="dropdown-panel view-switch"
+                role="tablist"
+                aria-label="Filtrar vista del calendario"
+              >
+                <button
+                  type="button"
+                  class="view-btn active"
+                  data-view="day"
+                  onclick="this.closest('details').removeAttribute('open')"
+                >
+                  Día
+                </button>
+
+                <button
+                  type="button"
+                  class="view-btn"
+                  data-view="week"
+                  onclick="this.closest('details').removeAttribute('open')"
+                >
+                  Semana
+                </button>
+
+                <button
+                  type="button"
+                  class="view-btn"
+                  data-view="month"
+                  onclick="this.closest('details').removeAttribute('open')"
+                >
+                  Mes
+                </button>
+              </div>
+            </details>
+
+            <details class="control-dropdown actions-dropdown">
+              <summary
+                class="dropdown-trigger dropdown-trigger--actions"
+                aria-label="Acciones"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </summary>
+
+              <div class="dropdown-panel actions-panel">
+                <button type="button" class="pdf" onclick="exportPDF()">
+                  <i class="fa-solid fa-file-lines"></i>
+                  Reporte del día
+                </button>
+
+                <button
+                  type="button"
+                  id="btnWhatsappMobile"
+                  class="whatsapp-mobile"
+                  style="display: none;"
+                >
+                  <i class="fa-brands fa-whatsapp"></i>
+                  WhatsApp
+                </button>
+
+                <a
+                  class="btn-manual"
+                  href="pdf/MANUAL DE USO CALENDARIO HAF.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i class="fa-solid fa-book"></i>
+                  Ayuda
+                </a>
+              </div>
+            </details>
+
+            <button class="logout logout-mobile" onclick="logout()">
+              Cerrar sesión
+            </button>
+
+            <div class="search-bar search-bar--mobile">
+              <i class="fa-solid fa-magnifying-glass search-bar__icon"></i>
+
+              <input
+                type="text"
+                id="reservationSearchMobile"
+                class="reservation-search"
+                placeholder="Buscar huésped, habitación, teléfono o tipo..."
+                autocomplete="off"
+              />
+
+              <button
+                type="button"
+                id="clearReservationSearchMobile"
+                class="search-bar__clear"
+                aria-label="Limpiar búsqueda"
+                title="Limpiar búsqueda"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-right">
+          <button class="logout logout-desktop" onclick="logout()">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <div class="calendar-container" id="calendarWrap">
+        <div class="calendar-header">
+          <div id="dayLabel"></div>
+          <div id="monthYearLabel"></div>
+        </div>
+        <div class="calendar-grid" id="grid"></div>
+      </div>
+    </div>
+
+    <!-- ✅ Carga tu app AL FINAL (o con defer) -->
+    <script src="app.js" defer></script>
+  </body>
+</html>

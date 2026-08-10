@@ -1,0 +1,22 @@
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: #fff !important; }
+  .no-print, .hotel-header, .calendar-page, .modal { display: none !important; }
+  .print-only { display: block !important; }
+  .report-sheet { color: #222; font-family: Arial, sans-serif; }
+  .report-header { display: flex; align-items: center; gap: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--brand-primary); }
+  .report-header img { width: 72px; height: 72px; object-fit: contain; }
+  .report-header h1 { margin: 0; font-size: 22px; }
+  .report-header p { margin: 4px 0; }
+  .report-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
+  .report-stats div { padding: 9px; border: 1px solid #bbb; border-radius: 6px; }
+  .report-stats span, .report-stats strong { display: block; }
+  .report-stats span { font-size: 10px; color: #555; }
+  .report-stats strong { margin-top: 3px; font-size: 18px; }
+  .report-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+  .report-table th, .report-table td { padding: 6px; border: 1px solid #aaa; text-align: left; vertical-align: top; }
+  .report-table th { background: #e9eee9; }
+  .report-sheet footer { margin-top: 10px; color: #666; font-size: 9px; text-align: center; }
+}

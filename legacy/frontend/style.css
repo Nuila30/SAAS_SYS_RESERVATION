@@ -1,0 +1,2617 @@
+/* =========================================================
+      🌿 THEME TOKENS
+    ========================================================= */
+:root {
+  --verde-hoja: #3b7a57;
+  --verde-oliva: #708238;
+  --verde-salvia: #9caf88;
+  --verde-claro: #b9d8b4;
+  --verde-bosque: #2e4600;
+
+  --marron-tierra: #8b5e3c;
+  --marron-barro: #a9745b;
+  --arena-suave: #d8c3a5;
+  --beige-natural: #f4f1ea;
+
+  --rojo-terracota: #b5543c;
+  --rojo-arcilla: #a63a24;
+  --vino-natural: #6b2e2e;
+
+  --naranja-cobre: #c46b32;
+  --naranja-otoño: #e07a5f;
+  --naranja-dorado: #f4a261;
+  --amarillo-tierra: #e9c46a;
+
+  --blanco-natural: #fdfcf9;
+  --gris-piedra: #bfb8aa;
+  --negro-orgánico: #2b2b2b;
+
+  /* Fix usados en tu CSS */
+  --verde-oscuro: var(--verde-bosque);
+  --naranja-tierra: var(--amarillo-tierra);
+}
+
+/* =========================================================
+      🔐 LOGIN
+    ========================================================= */
+body.login-body {
+  margin: 0;
+  padding: 0;
+
+  font-family: "Segoe UI", sans-serif;
+  background: var(--beige-natural);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.login-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100svh;
+  background: transparent;
+}
+
+.login-image {
+  flex: 1;
+  background: url("https://static.wixstatic.com/media/812028_ffdeac3654d049bd9b6ab566a658bb29~mv2.jpg/v1/fill/w_1140,h_585,q_90,enc_avif,quality_auto/812028_ffdeac3654d049bd9b6ab566a658bb29~mv2.jpg")
+    center / cover no-repeat;
+}
+
+.login-form-container {
+  flex: 0.7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form-container form {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-logo {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 15px;
+  object-fit: contain;
+}
+
+.login-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--verde-bosque);
+  margin-bottom: 30px;
+}
+
+.login-input {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  display: block;
+
+  padding: 12px;
+  margin-bottom: 18px;
+
+  border: 1px solid var(--gris-piedra);
+  border-radius: 10px;
+
+  background: var(--beige-natural);
+  color: var(--negro-orgánico);
+  font-size: 15px;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-input:focus {
+  border-color: var(--verde-hoja);
+  box-shadow: 0 0 8px rgba(59, 122, 87, 0.3);
+  outline: none;
+}
+
+select.login-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath fill='%232e4600' d='M7 10l5 5l5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  padding-right: 30px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 12px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--verde-hoja);
+  color: var(--blanco-natural);
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.login-button:hover {
+  background: var(--verde-bosque);
+}
+
+/* Password toggle */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper .login-input {
+  padding-right: 46px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: rgba(156, 175, 136, 0.18);
+  cursor: pointer;
+
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease,
+    opacity 0.2s ease;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggle-password.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toggle-password:hover {
+  background: rgba(59, 122, 87, 0.12);
+  border-color: rgba(59, 122, 87, 0.28);
+  transform: translateY(-50%) scale(1.03);
+}
+
+.toggle-password:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+.eye-icon {
+  width: 18px;
+  height: 18px;
+  fill: var(--verde-oliva);
+  transition: fill 0.2s ease;
+}
+
+.toggle-password:hover .eye-icon {
+  fill: var(--verde-hoja);
+}
+
+.eye-hidden {
+  display: none;
+}
+
+/* =========================================================
+      ✅ SWEETALERT2
+    ========================================================= */
+body.swal2-shown {
+  height: auto !important;
+}
+
+.swal2-container {
+  z-index: 999999 !important;
+}
+
+.swal2-container.swal2-backdrop-show {
+  background: rgba(59, 122, 87, 0.35);
+  z-index: 200000;
+}
+
+.swal2-popup.swal2-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+  background: var(--blanco-natural);
+
+  border-radius: 18px;
+  border: 1px solid var(--verde-claro);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+
+  z-index: 200001;
+}
+
+.swal2-title {
+  color: var(--marron-tierra);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.swal2-html-container {
+  text-align: center;
+  color: var(--verde-oliva);
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+
+.swal2-confirm,
+.swal2-cancel {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 16px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.swal2-confirm {
+  background: var(--verde-hoja);
+  color: #fff;
+}
+.swal2-confirm:hover {
+  background: var(--verde-oliva);
+  transform: translateY(-2px);
+}
+
+.swal2-cancel {
+  background: var(--marron-tierra);
+  color: #fff;
+}
+.swal2-cancel:hover {
+  background: var(--marron-barro);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+      📅 APP BASE
+    ========================================================= */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--beige-natural), var(--arena-suave));
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+body::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+body::-webkit-scrollbar-thumb {
+  background: var(--naranja-cobre);
+  border-radius: 5px;
+}
+
+.app {
+  width: 100%;
+  max-width: 1800px;
+}
+
+.controls-spacer {
+  flex: 1; /* empuja manual/logout/date-nav hacia la derecha */
+  min-width: 10px;
+}
+
+.btn-manual {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+
+  background: var(--marron-tierra); /* diferente a PDF/WhatsApp */
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.btn-manual:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-manual i {
+  font-size: 14px;
+}
+
+/* Controls */
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.controls-left,
+.controls-center,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls-center {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+
+.btn-today-top {
+  background: var(--verde-bosque);
+  min-width: 88px;
+}
+
+.controls button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+
+  color: #fff;
+  font-weight: 600;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: filter 0.2s ease, background 0.2s ease;
+}
+
+/* =========================================================
+    ✅ Manual = mismo tamaño/altura que los demás botones
+  ========================================================= */
+
+.controls-right .btn-manual {
+  /* igual que .controls button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px; /* mismo padding */
+  border-radius: 12px; /* mismo radio */
+  font-size: 14px; /* mismo tamaño letra */
+  font-weight: 600; /* mismo peso que botones */
+  line-height: 1; /* evita que crezca en alto */
+
+  height: auto; /* deja que el alto lo controle responsive cuando aplique */
+  min-height: 0;
+  box-sizing: border-box;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  /* mismo shadow/transición que botones */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: filter 0.2s ease, background 0.2s ease;
+}
+
+/* mantener el color diferenciado */
+.controls-right .btn-manual {
+  background: var(--marron-tierra);
+  color: #fff;
+}
+
+.controls-right .btn-manual:hover {
+  filter: brightness(1.1);
+}
+
+.controls button.pdf {
+  background: var(--verde-hoja);
+}
+
+.controls button.logout {
+  background: var(--rojo-terracota);
+}
+
+.controls button.logout:hover {
+  background: var(--rojo-arcilla);
+}
+
+.controls button:not(.pdf):not(.logout) {
+  background: var(--verde-bosque);
+}
+
+.controls button:hover {
+  filter: brightness(1.1);
+}
+
+.view-filter-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #e7e1d6;
+  border: 1px solid #d8cfbf;
+  border-radius: 16px;
+  padding: 6px 10px;
+  flex-shrink: 0;
+}
+
+.view-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #5b5b4d;
+  white-space: nowrap;
+}
+
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f2eee6;
+  border-radius: 14px;
+  padding: 5px;
+}
+
+.view-btn {
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: transparent;
+  color: #3b7a57;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.view-btn:hover {
+  background: rgba(59, 122, 87, 0.08);
+}
+
+.view-btn.active {
+  background: #3f5f00;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Date input */
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-nav input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid var(--gris-piedra);
+  border-radius: 10px;
+  font-size: 14px;
+
+  background: var(--blanco-natural);
+  color: var(--verde-bosque);
+  font-weight: 500;
+
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+
+.date-nav input[type="date"]:hover {
+  border-color: var(--verde-hoja);
+}
+.date-nav input[type="date"]:focus {
+  border-color: var(--naranja-otoño);
+  box-shadow: 0 0 6px rgba(228, 125, 80, 0.5);
+  outline: none;
+}
+
+/* =========================================================
+      CALENDAR
+    ========================================================= */
+.calendar-container {
+  background: var(--blanco-natural);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  background: var(--verde-hoja);
+  color: #fff;
+
+  font-weight: 700;
+  font-size: 1.3em;
+  padding: 18px 22px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 30px;
+
+  background: var(--beige-natural);
+  align-items: start;
+  align-content: start;
+}
+
+.calendar-grid.calendar-grid--week {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 24px !important;
+  padding: 30px !important;
+  width: 100%;
+  background: var(--beige-natural);
+  align-items: start !important;
+  align-content: start !important;
+}
+
+.calendar-grid.calendar-grid--week .calendar-day-card {
+  min-height: 240px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.calendar-grid--month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.calendar-day-card,
+.month-cell,
+.month-weekday {
+  background: #f8f6f1;
+  border-radius: 16px;
+  border: 1px solid #e6dfd4;
+}
+
+.calendar-day-card {
+  min-height: 180px;
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.calendar-day-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.calendar-day-card__name {
+  font-weight: 800;
+  color: #3b7a57;
+}
+
+.calendar-day-card__date {
+  font-size: 28px;
+  font-weight: 900;
+  color: #3b7a57;
+}
+
+.calendar-day-card__body {
+  display: grid;
+  gap: 8px;
+  color: #30463a;
+}
+
+.calendar-day-card.is-today,
+.month-cell.is-today {
+  outline: 2px solid #3b7a57;
+}
+
+.month-weekday {
+  padding: 10px;
+  text-align: center;
+  font-weight: 800;
+  color: #3b7a57;
+  background: #e9f0ea;
+}
+
+.month-cell {
+  min-height: 120px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.month-cell__top {
+  display: flex;
+  justify-content: flex-end;
+  font-weight: 900;
+  color: #3b7a57;
+}
+
+.month-cell__stats {
+  display: grid;
+  gap: 4px;
+  color: #4b5d52;
+}
+
+.month-cell.is-outside {
+  opacity: 0.45;
+}
+
+/* =========================================================
+      ROOM CARD
+    ========================================================= */
+.room-card {
+  background: var(--blanco-natural);
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  height: 240px;
+  position: relative;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.room-card.expanded {
+  height: auto;
+  min-height: 240px;
+  transform: scale(1.02);
+  overflow: visible;
+  z-index: 3;
+}
+
+/* Placeholder */
+.room-card--placeholder {
+  pointer-events: none;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: 1px dashed rgba(191, 184, 170, 0.65);
+}
+
+.room-header--placeholder {
+  background: rgba(244, 241, 234, 0.55);
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.room-number--placeholder {
+  color: rgba(46, 70, 0, 0.28);
+  font-weight: 800;
+  font-size: 3.2rem;
+  letter-spacing: 0.5px;
+}
+
+/* Header número */
+.room-header {
+  background: var(--blanco-natural);
+  color: var(--verde-hoja);
+
+  font-weight: 800;
+  font-size: 2.2rem;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  transition: all 0.4s ease;
+  flex-shrink: 0;
+}
+
+.room-card.expanded .room-header {
+  height: 60px;
+  font-size: 2.5rem;
+
+  border-radius: 0;
+  border-top-right-radius: 16px;
+  border-top-left-radius: 16px;
+
+  background: var(--verde-hoja);
+  color: var(--blanco-natural);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+
+  z-index: 4;
+}
+
+/* States */
+.room-card.occupied,
+.room-card.preassigned {
+  opacity: 0.85;
+  filter: grayscale(0.3);
+}
+
+/* Badges */
+.room-card.occupied::after,
+.room-card.preassigned::after {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+
+  padding: 8px 14px;
+  border-radius: 8px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.room-card.occupied::after {
+  content: "🔒 BLOQUEADA";
+  background: var(--rojo-terracota);
+  letter-spacing: 0.5px;
+}
+
+.room-card.preassigned::after {
+  content: "🟦 PRE-ASIGNADA";
+  background: #4da3ff;
+}
+
+.room-card.expanded.occupied::after {
+  font-size: 13px;
+  padding: 5px 9px;
+  top: 8px;
+  right: 8px;
+  opacity: 0.9;
+}
+
+/* Details */
+.room-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-20px);
+
+  transition: max-height 0.45s ease, opacity 0.4s ease, transform 0.4s ease;
+
+  margin-top: 0;
+  padding: 0 16px;
+  background: var(--blanco-natural);
+}
+
+.room-card.expanded .room-details {
+  max-height: 900px;
+  opacity: 1;
+  transform: translateY(0);
+
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+/* =========================================================
+      FORM FIELDS
+    ========================================================= */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--verde-bosque);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border: 1px solid var(--gris-piedra);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+
+  background: var(--blanco-natural);
+  color: var(--verde-bosque);
+
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  resize: none;
+}
+
+.form-field textarea {
+  min-height: 80px;
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+  border-color: var(--vino-natural);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--marron-tierra);
+  box-shadow: 0 0 6px rgba(244, 162, 97, 0.5);
+  outline: none;
+}
+
+/* intl-tel-input */
+.form-field .iti,
+.form-field input[type="tel"] {
+  width: 100%;
+}
+
+.form-field input[type="tel"] {
+  padding: 12px 14px;
+  border: 1px solid var(--verde-oliva);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.form-field input[type="tel"]:focus {
+  border-color: var(--verde-oscuro);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* dropdown países */
+.iti__country-list {
+  position: absolute;
+  z-index: 9999;
+
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #cfcfcf;
+
+  padding: 6px 0;
+  margin-top: 6px;
+
+  width: 100%;
+  min-width: 260px;
+  max-height: 260px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+
+  display: none;
+}
+
+.iti__country-list.show-list {
+  display: block;
+}
+
+.iti__country-name {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.iti__flag-box {
+  margin-right: 10px;
+}
+
+.iti__country:hover {
+  background: #f1f6f1;
+}
+
+/* evitar recorte */
+.form-field,
+.card,
+.room-card {
+  overflow: visible;
+}
+
+/* =========================================================
+      ROOM TYPE SELECT
+    ========================================================= */
+.room-type-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid var(--verde-oliva);
+  border-radius: 10px;
+  padding: 0 12px;
+
+  background: var(--blanco-natural);
+  margin-bottom: 12px;
+
+  position: relative;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+.room-type-select .room-icon {
+  font-size: 18px;
+  color: var(--verde-oliva);
+  margin-right: 8px;
+}
+
+.room-type-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  flex: 1;
+  border: none;
+  background: transparent;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--marron-tierra);
+
+  outline: none;
+  cursor: pointer;
+
+  height: 100%;
+  padding: 0 34px 0 0;
+  line-height: 42px;
+}
+
+.room-type-select::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 0;
+  height: 0;
+
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--marron-tierra);
+
+  pointer-events: none;
+}
+
+.room-type-select:focus-within::after {
+  border-top-color: var(--naranja-tierra);
+}
+
+/* =========================================================
+      BUTTONS
+    ========================================================= */
+.btn-guardar {
+  background: linear-gradient(135deg, var(--verde-hoja), var(--verde-oliva));
+}
+.btn-guardar:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn-editar {
+  background: linear-gradient(135deg, var(--naranja-dorado), #f5a25d);
+}
+.btn-editar:hover {
+  background: linear-gradient(135deg, #e67e22, #f39c12);
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background: linear-gradient(135deg, #6b7a72, #859187);
+}
+.btn-cancelar:hover {
+  background: linear-gradient(135deg, #8e9b91, #a2ada3);
+  transform: translateY(-2px);
+}
+
+.btn-actualizar {
+  background: linear-gradient(135deg, #4a7c59, #3b6b48);
+}
+.btn-actualizar:hover {
+  background: linear-gradient(135deg, #5d9c6f, #4a7c59);
+  transform: translateY(-2px);
+}
+
+.btn-borrar {
+  background: linear-gradient(135deg, var(--rojo-terracota), #a93226);
+}
+.btn-borrar:hover {
+  background: linear-gradient(135deg, #c0392b, #922b21);
+  transform: translateY(-2px);
+}
+
+.details-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.details-buttons .btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+
+  font-weight: 600;
+  font-size: 1rem;
+
+  border: none;
+  color: var(--blanco-natural);
+  cursor: pointer;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+      ✅ MODAL (Habitaciones)
+      Desktop: sin scroll (contenido debe caber)
+      Scroll solo en móvil (en tu responsive)
+    ========================================================= */
+.room-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.room-modal.is-open {
+  display: flex;
+}
+
+.room-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 43, 43, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.room-modal__panel {
+  position: relative;
+  z-index: 2;
+
+  width: min(690px, 92vw);
+  height: min(720px, calc(100svh - 80px));
+  overflow: hidden;
+
+  background: var(--blanco-natural);
+  border: 1px solid rgba(185, 216, 180, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+
+  padding-top: 58px;
+}
+
+.room-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 999999;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: rgba(156, 175, 136, 0.18);
+  color: var(--verde-bosque);
+  font-weight: 900;
+
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.room-modal__close:hover {
+  background: rgba(59, 122, 87, 0.18);
+}
+
+.room-modal__slot {
+  padding: 12px 18px 18px;
+}
+
+/* Card en modal */
+.room-card.in-modal {
+  cursor: default;
+  height: auto;
+  transform: none;
+  box-shadow: none;
+  border-radius: 16px;
+}
+
+.room-card.in-modal .room-header {
+  font-size: 2rem;
+  border-radius: 14px;
+  background: var(--verde-hoja);
+  color: var(--blanco-natural);
+}
+
+.room-card.in-modal .room-details {
+  max-height: none;
+  opacity: 1;
+  overflow: visible;
+  transform: none;
+
+  margin-top: 12px;
+  border-radius: 16px;
+  background: var(--blanco-natural);
+
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.8fr;
+  gap: 12px 14px;
+  align-items: start;
+}
+
+.room-card.in-modal .form-field {
+  margin-bottom: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.room-card.in-modal .form-field input,
+.room-card.in-modal .form-field select,
+.room-card.in-modal .form-field textarea,
+.room-card.in-modal .room-type-select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field-nombre {
+  grid-column: 1 / -1;
+}
+
+.field-entrada {
+  grid-column: 1 / 2;
+  grid-row: 2;
+}
+
+.field-salida {
+  grid-column: 2 / 3;
+  grid-row: 2;
+}
+
+.field-guests {
+  grid-column: 3 / 4;
+  grid-row: 2;
+}
+
+.field-tipo {
+  grid-column: 1 / 3;
+  grid-row: 3;
+}
+
+.field-telefono {
+  grid-column: 3 / 4;
+  grid-row: 3;
+}
+
+.field-tarifa {
+  grid-column: 1 / 2;
+  grid-row: 4;
+}
+
+.field-tarifa-especial {
+  grid-column: 2 / 3;
+  grid-row: 4;
+}
+
+.field-cortesia {
+  grid-column: 3 / 4;
+  grid-row: 4;
+}
+
+.field-observacion {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+.field-recepcionista {
+  grid-column: 1 / -1;
+  grid-row: 6;
+}
+
+.field-guests input,
+.field-guests select {
+  text-align: center;
+  font-weight: 700;
+}
+
+.field-observacion textarea {
+  min-height: 120px;
+  max-height: 160px;
+  resize: none;
+}
+
+.field-observacion textarea {
+  min-height: 110px;
+  max-height: 140px;
+  resize: none;
+}
+
+.field-tipo .room-type-select {
+  width: 100%;
+}
+
+.field-tarifa,
+.field-tarifa-especial {
+  min-width: 0;
+}
+
+.field-tarifa select,
+.field-tarifa-especial select {
+  width: 100%;
+  height: 42px;
+}
+
+.field-cortesia {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.switch-cortesia {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  user-select: none;
+}
+
+.switch-cortesia input {
+  display: none;
+}
+
+.switch-cortesia__button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.switch-cortesia__slider {
+  position: relative;
+  width: 54px;
+  height: 30px;
+  border-radius: 999px;
+  background: #d8d2c6;
+  transition: background 0.25s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.switch-cortesia__slider::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease;
+}
+
+.switch-cortesia
+  input:checked
+  + .switch-cortesia__button
+  .switch-cortesia__slider {
+  background: linear-gradient(135deg, var(--verde-hoja), var(--verde-oliva));
+}
+
+.switch-cortesia
+  input:checked
+  + .switch-cortesia__button
+  .switch-cortesia__slider::before {
+  transform: translateX(24px);
+}
+
+.switch-cortesia__text {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--verde-bosque);
+  min-width: 18px;
+  pointer-events: none; /* el texto ya no activa */
+}
+
+/* Botones en modal */
+.room-card.in-modal .room-details > .details-buttons,
+.room-card.in-modal .room-details > .action-buttons {
+  grid-column: 1 / -1;
+  order: 99;
+  margin-top: 8px;
+
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.room-card.in-modal .room-details .btn-guardar {
+  grid-column: 1 / -1;
+  padding: 14px 0;
+  font-size: 1.1rem;
+}
+
+.room-card.in-modal .details-buttons .btn,
+.room-card.in-modal .action-buttons .btn {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 1.05rem;
+}
+
+/* Ocultar según estado */
+.room-card.has-reservation .btn-guardar,
+.room-card.in-modal.has-reservation .btn-guardar {
+  display: none;
+}
+
+.room-card:not(.has-reservation) .btn-editar,
+.room-card:not(.has-reservation) .btn-borrar,
+.room-card.in-modal:not(.has-reservation) .btn-editar,
+.room-card.in-modal:not(.has-reservation) .btn-borrar {
+  display: none;
+}
+
+/* z-index dropdown tel dentro modal */
+.room-modal .iti__country-list {
+  z-index: 100000;
+}
+
+/* Bloquear scroll cuando modal abierto */
+body.modal-open {
+  overflow: hidden;
+}
+body.modal-open .calendar-grid {
+  overflow: hidden;
+}
+
+/* =========================================================
+      📅 DATE INPUT WRAP + ICON
+    ========================================================= */
+.date-input-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.date-input-wrap #dateInput,
+.date-input-wrap input.flatpickr-input {
+  padding: 8px 12px;
+  padding-right: 38px;
+
+  border: 1px solid var(--gris-piedra);
+  border-radius: 10px;
+  font-size: 14px;
+
+  background: var(--blanco-natural);
+  color: var(--verde-bosque);
+  font-weight: 500;
+
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.date-input-wrap #dateInput:hover,
+.date-input-wrap input.flatpickr-input:hover {
+  border-color: var(--verde-hoja);
+}
+
+.date-input-wrap #dateInput:focus,
+.date-input-wrap input.flatpickr-input:focus {
+  border-color: var(--naranja-otoño);
+  box-shadow: 0 0 6px rgba(228, 125, 80, 0.5);
+  outline: none;
+}
+
+.date-input-wrap::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 16px;
+  height: 16px;
+
+  opacity: 0.75;
+  pointer-events: none;
+
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%232e4600' d='M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3V2zm14 8H3v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V10zM4 6v2h16V6H4z'/%3E%3C/svg%3E");
+}
+
+.date-input-wrap #dateInput::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* =========================================================
+      ✅ FLATPICKR (premium eco)
+    ========================================================= */
+.flatpickr-calendar {
+  z-index: 200000 !important;
+
+  width: 340px;
+  min-width: 340px;
+
+  border-radius: 18px;
+  border: 1px solid rgba(185, 216, 180, 0.95);
+  background: var(--blanco-natural);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  padding: 10px 10px 12px;
+
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.flatpickr-rContainer,
+.flatpickr-days,
+.dayContainer {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+
+.flatpickr-months {
+  background: linear-gradient(135deg, var(--verde-hoja), var(--verde-bosque));
+  padding: 10px;
+  position: relative;
+}
+
+.flatpickr-current-month {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #fff;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+  font-weight: 800;
+  color: #fff;
+}
+
+.flatpickr-prev-month,
+.flatpickr-next-month {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+
+  border-radius: 10px;
+  padding: 6px;
+  top: 8px;
+
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.flatpickr-prev-month:hover,
+.flatpickr-next-month:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.05);
+}
+
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg {
+  fill: #fff !important;
+  width: 16px;
+  height: 16px;
+}
+
+.flatpickr-weekdays {
+  background: rgba(59, 122, 87, 0.1);
+  border-radius: 12px;
+  margin: 10px 6px 6px;
+  padding: 8px 0;
+}
+
+.flatpickr-weekday {
+  color: var(--verde-bosque);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.flatpickr-days {
+  padding: 6px;
+}
+
+.flatpickr-day {
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--negro-orgánico);
+  transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flatpickr-day:hover {
+  background: rgba(59, 122, 87, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(59, 122, 87, 0.25);
+  transform: translateY(-1px);
+}
+
+.flatpickr-day.today {
+  box-shadow: inset 0 0 0 2px rgba(59, 122, 87, 0.45);
+}
+
+/* ✅ En salida, quitar el borde de "today" */
+.flatpickr-calendar.flatpickr-checkout .flatpickr-day.today {
+  box-shadow: none !important;
+}
+
+/* ✅ En salida, aplicar al primer día válido el mismo estilo de Entrada */
+.flatpickr-calendar.flatpickr-checkout .flatpickr-day.checkout-min {
+  box-shadow: inset 0 0 0 2px rgba(59, 122, 87, 0.45) !important;
+  border-radius: 12px;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: linear-gradient(
+    135deg,
+    var(--naranja-otoño),
+    var(--naranja-dorado)
+  );
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 10px 18px rgba(224, 122, 95, 0.28);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  opacity: 0.35;
+}
+
+/* Marcador "hay reservas" */
+.fp-has-res {
+  position: relative;
+}
+
+.fp-has-res::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+
+  background: var(--rojo-terracota);
+  box-shadow: 0 0 0 3px rgba(181, 84, 60, 0.12);
+  opacity: 0.95;
+}
+
+.flatpickr-day.selected.fp-has-res::after {
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.flatpickr-calendar.open {
+  margin-top: 10px;
+}
+
+/* =========================================================
+   ✅ FIX ALINEACIÓN DÍAS FLATPICKR
+========================================================= */
+
+.flatpickr-weekdays {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+}
+
+.flatpickr-weekdaycontainer {
+  display: contents !important;
+}
+
+.flatpickr-weekday {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  text-align: center !important;
+}
+
+.flatpickr-days {
+  width: 100% !important;
+}
+
+.dayContainer {
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
+
+.flatpickr-day {
+  max-width: none !important;
+}
+
+/* =========================================
+   FIX FLATPICKR: domingo a sábado + más espacio
+========================================= */
+
+.flatpickr-calendar {
+  width: 360px !important;
+  min-width: 360px !important;
+  overflow: visible !important;
+  padding: 12px 12px 14px !important;
+}
+
+.flatpickr-rContainer,
+.flatpickr-days,
+.dayContainer {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+.flatpickr-days {
+  padding: 8px 8px 4px !important;
+}
+
+.flatpickr-weekdays {
+  margin: 12px 8px 8px !important;
+  padding: 10px 0 !important;
+}
+
+.flatpickr-day {
+  max-width: none !important;
+  height: 40px !important;
+  line-height: 40px !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  box-shadow: 0 8px 16px rgba(224, 122, 95, 0.24) !important;
+}
+
+/* =========================================================
+      Small UI fixes
+    ========================================================= */
+/* intl-tel-input: ocultar flechita */
+.iti__arrow {
+  display: none !important;
+}
+
+/* recepcionista: ocultar flecha */
+select.recepcionista-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none !important;
+  padding-right: 12px;
+}
+select.recepcionista-select::-ms-expand {
+  display: none;
+}
+
+/* Botón WhatsApp disabled */
+#btnWhatsappTop.is-disabled,
+#btnWhatsappTop:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+#btnWhatsappTop:disabled:hover {
+  box-shadow: none !important;
+}
+
+/* =========================================================
+    ✅ SCROLLBARS (suave, menos visible)
+  ========================================================= */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 70, 0, 0.28) rgba(0, 0, 0, 0);
+}
+
+/* Chrome / Edge / Safari */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(46, 70, 0, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent; /* hace que se vea más fino */
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 70, 0, 0.35);
+  background-clip: content-box;
+}
+
+/* =========================================================
+    ✅ ENTRADA / SALIDA con FLATPICKR (en cards y en modal)
+    - Unifica look (sin flechitas tipo select)
+    - Click area grande
+    - Evita estilos nativos raros del date
+  ========================================================= */
+
+/* Si por accidente quedan como type="date", que no se imponga UI nativa */
+.form-field input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* ESTILO BASE para Flatpickr inputs (Entrada/Salida + cualquier flatpickr) */
+.form-field input.flatpickr-input {
+  width: 100%;
+  box-sizing: border-box;
+
+  border: 1px solid var(--gris-piedra);
+  border-radius: 10px;
+
+  height: 44px;
+  padding: 10px 12px;
+  padding-right: 40px; /* espacio icono */
+
+  background: var(--blanco-natural);
+  color: var(--verde-bosque);
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+  /* icono calendario a la derecha */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%232e4600' d='M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3V2zm14 8H3v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V10zM4 6v2h16V6H4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+
+  cursor: pointer;
+}
+
+.form-field input.flatpickr-input:hover {
+  border-color: var(--vino-natural);
+}
+.form-field input.flatpickr-input:focus {
+  border-color: var(--marron-tierra);
+  box-shadow: 0 0 6px rgba(244, 162, 97, 0.35);
+  outline: none;
+}
+
+/* Quitar iconos/controles nativos que algunos navegadores meten */
+.form-field input.flatpickr-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+/* =========================================================
+    ✅ FLATPICKR por encima del MODAL (muy importante)
+  ========================================================= */
+
+/* Cuando el modal está abierto, el calendario debe quedar arriba */
+.room-modal.is-open ~ .flatpickr-calendar,
+.flatpickr-calendar {
+  z-index: 300000 !important;
+}
+
+/* Evitar que el calendario “se corte” si algún contenedor tiene overflow */
+.room-modal__panel,
+.room-modal__slot,
+.room-card.in-modal,
+.room-card.in-modal .room-details {
+  overflow: visible !important;
+}
+
+/* Si Flatpickr se “pega” dentro del modal, que quede bien */
+.room-modal .flatpickr-calendar {
+  border-radius: 18px;
+  border: 1px solid rgba(185, 216, 180, 0.95);
+  background: var(--blanco-natural);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================================
+   ✅ FLATPICKR HEADER + BOTÓN HOY
+   - Corrige flechas, mes, año y botón Hoy
+   - Reemplaza el bloque "FLATPICKR HEADER CONSOLIDADO"
+========================================================= */
+
+.flatpickr-calendar {
+  overflow: hidden !important;
+}
+
+/* Header verde superior */
+.flatpickr-calendar .flatpickr-months {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 42px 1fr 42px !important;
+  align-items: center !important;
+  gap: 8px !important;
+
+  padding: 10px !important;
+  background: linear-gradient(
+    135deg,
+    var(--verde-hoja),
+    var(--verde-bosque)
+  ) !important;
+}
+
+/* Flechas izquierda / derecha */
+.flatpickr-calendar .flatpickr-prev-month,
+.flatpickr-calendar .flatpickr-next-month {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+
+  width: 42px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  display: grid !important;
+  place-items: center !important;
+
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.flatpickr-calendar .flatpickr-prev-month {
+  grid-column: 1;
+}
+
+.flatpickr-calendar .flatpickr-next-month {
+  grid-column: 3;
+}
+
+.flatpickr-calendar .flatpickr-prev-month:hover,
+.flatpickr-calendar .flatpickr-next-month:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: none !important;
+}
+
+.flatpickr-calendar .flatpickr-prev-month svg,
+.flatpickr-calendar .flatpickr-next-month svg {
+  width: 15px !important;
+  height: 15px !important;
+  fill: #fff !important;
+}
+
+/* Centro: mes + año */
+.flatpickr-calendar .flatpickr-current-month {
+  position: static !important;
+  grid-column: 2 !important;
+
+  width: 100% !important;
+  height: auto !important;
+  left: auto !important;
+  top: auto !important;
+  padding: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 82px !important;
+  align-items: center !important;
+  gap: 8px !important;
+
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+
+/* Select del mes */
+.flatpickr-calendar .flatpickr-current-month .flatpickr-monthDropdown-months {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+
+  height: 34px !important;
+  line-height: 34px !important;
+
+  padding: 0 28px 0 12px !important;
+  margin: 0 !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 10px !important;
+
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+}
+
+.flatpickr-calendar
+  .flatpickr-current-month
+  .flatpickr-monthDropdown-months
+  option {
+  background: #fff !important;
+  color: #2b2b2b !important;
+  font-weight: 700 !important;
+}
+
+/* Caja del año */
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper {
+  width: 82px !important;
+  min-width: 82px !important;
+  height: 34px !important;
+
+  position: relative !important;
+
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+
+  overflow: hidden !important;
+}
+
+/* Input del año */
+.flatpickr-calendar .flatpickr-current-month input.cur-year {
+  width: 100% !important;
+  height: 34px !important;
+  line-height: 34px !important;
+
+  padding: 0 24px 0 8px !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+
+  appearance: textfield !important;
+  -webkit-appearance: textfield !important;
+  -moz-appearance: textfield !important;
+}
+
+.flatpickr-calendar
+  .flatpickr-current-month
+  input.cur-year::-webkit-outer-spin-button,
+.flatpickr-calendar
+  .flatpickr-current-month
+  input.cur-year::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+/* Flechas internas del año */
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowUp,
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowDown {
+  position: absolute !important;
+  right: 4px !important;
+
+  width: 16px !important;
+  height: 13px !important;
+
+  display: grid !important;
+  place-items: center !important;
+
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+
+  opacity: 1 !important;
+}
+
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowUp {
+  top: 4px !important;
+}
+
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowDown {
+  bottom: 4px !important;
+}
+
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowUp::after,
+.flatpickr-calendar
+  .flatpickr-current-month
+  .numInputWrapper
+  .arrowDown::after {
+  content: "" !important;
+  width: 0 !important;
+  height: 0 !important;
+
+  border-left: 4px solid transparent !important;
+  border-right: 4px solid transparent !important;
+}
+
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowUp::after {
+  border-bottom: 5px solid #fff !important;
+}
+
+.flatpickr-calendar
+  .flatpickr-current-month
+  .numInputWrapper
+  .arrowDown::after {
+  border-top: 5px solid #fff !important;
+}
+
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowUp:hover,
+.flatpickr-calendar .flatpickr-current-month .numInputWrapper .arrowDown:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+
+/* Botón Hoy */
+.flatpickr-calendar .fp-today-btn,
+.flatpickr-calendar > button.fp-today-btn,
+.flatpickr-calendar > button:last-child {
+  width: calc(100% - 16px) !important;
+  height: 40px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  margin: 10px 8px 6px !important;
+  padding: 0 14px !important;
+
+  border: none !important;
+  border-radius: 12px !important;
+
+  background: linear-gradient(
+    135deg,
+    var(--verde-hoja),
+    var(--verde-oliva)
+  ) !important;
+  color: #fff !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+
+  cursor: pointer !important;
+  box-shadow: 0 8px 16px rgba(59, 122, 87, 0.18) !important;
+}
+
+.flatpickr-calendar .fp-today-btn:hover,
+.flatpickr-calendar > button.fp-today-btn:hover,
+.flatpickr-calendar > button:last-child:hover {
+  filter: brightness(1.05) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* =========================================================
+   ✅ MODAL: scroll interno estable
+========================================================= */
+
+/* 1) Panel: que funcione como layout flex y NO deje salir contenido */
+.room-modal__panel {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important; /* deja el borde limpio */
+}
+
+/* 2) Slot: este es el que scrollea */
+.room-modal__slot {
+  flex: 1 1 auto !important;
+  min-height: 0 !important; /* CLAVE para que el scroll funcione */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* (Opcional) Scrollbar suave SOLO en el modal */
+.room-modal__slot::-webkit-scrollbar {
+  width: 6px;
+}
+.room-modal__slot::-webkit-scrollbar-track {
+  background: transparent;
+}
+.room-modal__slot::-webkit-scrollbar-thumb {
+  background: rgba(46, 70, 0, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.room-modal__slot::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 70, 0, 0.35);
+  background-clip: content-box;
+}
+
+/* Ocultar código de país visible (+503) pero mantener bandera */
+.iti--separate-dial-code .iti__selected-dial-code {
+  display: none !important;
+}
+
+.iti--separate-dial-code .iti__flag-container {
+  width: 44px !important;
+}
+
+/* Ajustar el área izquierda para que no quede tan ancha */
+.iti--separate-dial-code .iti__selected-flag {
+  justify-content: center !important;
+  padding: 0 8px !important;
+}
+
+/* Reducir espacio que el plugin deja para el dial code */
+.iti--separate-dial-code input,
+.iti--separate-dial-code input[type="tel"] {
+  padding-left: 48px !important;
+}
+
+/* =========================================================
+   ✅ CONTROLES SUPERIORES Y BUSCADOR
+========================================================= */
+
+.controls {
+  display: grid !important;
+  grid-template-columns: auto 1fr auto !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.controls-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+
+.controls-center {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+
+.controls-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Vista + buscador juntos */
+.top-tools {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.view-filter-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #e7e1d6 !important;
+  border: 1px solid #d8cfbf !important;
+  border-radius: 16px !important;
+  padding: 6px 10px !important;
+  flex-shrink: 0 !important;
+}
+
+.search-bar--top {
+  width: 360px !important;
+  min-width: 360px !important;
+  max-width: 360px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  background: #fff !important;
+  border: 1px solid #d9e1d7 !important;
+  border-radius: 14px !important;
+  padding: 0 12px !important;
+  min-height: 44px !important;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04) !important;
+  flex-shrink: 0 !important;
+}
+
+.search-bar__icon {
+  color: #6b7a6b !important;
+  font-size: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+.reservation-search {
+  flex: 1 !important;
+  min-width: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  padding: 10px 0 !important;
+  color: #1f2a1f !important;
+}
+
+.search-bar__clear {
+  border: none !important;
+  background: transparent !important;
+  color: #6b7a6b !important;
+  cursor: pointer !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.search-bar__clear:hover {
+  background: #f3f6f2 !important;
+}
+
+/* =========================================================
+   ✅ RESUMEN VISIBLE EN TODAS LAS VISTAS
+========================================================= */
+.room-card-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  background: var(--blanco-natural);
+}
+
+.room-card-summary__guest {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--verde-bosque);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.room-card-summary__dates {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--marron-tierra);
+  line-height: 1.2;
+}
+
+.room-card-summary__meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5f6b62;
+  line-height: 1.2;
+}
+
+.room-card.occupied .room-card-summary {
+  background: rgba(181, 84, 60, 0.08);
+}
+
+.room-card.preassigned .room-card-summary {
+  background: rgba(77, 163, 255, 0.08);
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.room-header {
+  flex: 0 0 auto;
+}
+
+.room-card.in-modal .room-card-summary {
+  display: none !important;
+}
+
+/* =========================================================
+   ✅ BADGE ESTADO (BLOQUEADA / OCUPADA / PREASIGNADA)
+========================================================= */
+
+.room-card::after {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 10px;
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.room-card.occupied::after {
+  content: "🔒 Bloqueada";
+  border: 1px solid rgba(181, 84, 60, 0.25);
+}
+
+.room-card.preassigned::after {
+  content: "● Pre-asignada";
+  background: rgba(77, 163, 255, 0.14);
+  color: #1b4f72;
+  border: 1px solid rgba(77, 163, 255, 0.24);
+}
+
+.room-card.in-modal.occupied::after {
+  background: #b97763 !important;
+  color: #fff7f2 !important;
+  border: 1px solid rgba(122, 46, 31, 0.18) !important;
+}
+
+.room-card.in-modal.preassigned::after {
+  background: #5f8fb8 !important;
+  color: #f6fbff !important;
+  border: 1px solid rgba(27, 79, 114, 0.18) !important;
+}
+
+/* =========================================================
+   ✅ MODAL: badge limpio y separado del estilo de card
+========================================================= */
+.room-card.in-modal::after {
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: auto !important;
+
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: none !important;
+}
+
+/* =========================
+   DRAG & DROP CAMBIO HABITACIÓN
+========================= */
+
+.room-card--draggable {
+  cursor: grab;
+}
+
+.room-card--draggable .room-header {
+  cursor: grab;
+}
+
+.room-card--draggable:active {
+  cursor: grabbing;
+}
+
+.room-card.is-dragging {
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+body.is-dragging-room .room-card--drop-target {
+  outline: 2px dashed rgba(59, 122, 87, 0.35);
+  outline-offset: 4px;
+}
+
+.room-card.is-drop-ok {
+  outline: 3px solid rgba(59, 122, 87, 0.85) !important;
+  outline-offset: 4px;
+  background: rgba(59, 122, 87, 0.08);
+}
+
+.room-card.is-drop-bad {
+  outline: 3px solid rgba(180, 70, 55, 0.8) !important;
+  outline-offset: 4px;
+  background: rgba(180, 70, 55, 0.08);
+}
+
+.room-card.is-drop-ok::after {
+  content: "Soltar aquí";
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2f6f4e;
+}
+
+.room-card.is-drop-bad::after {
+  content: "No disponible";
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #a53f31;
+}
+
+/* =========================
+   CAMBIO DE HABITACIÓN - UX RESPONSIVE
+========================= */
+
+.room-card-summary {
+  position: relative;
+}
+
+.btn-move-room {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid rgba(59, 122, 87, 0.28);
+  background: rgba(59, 122, 87, 0.08);
+  color: #2f6f4e;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  transition: transform 0.15s ease, background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn-move-room:hover {
+  background: rgba(59, 122, 87, 0.14);
+  border-color: rgba(59, 122, 87, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-move-room:active {
+  transform: scale(0.98);
+}
+
+.btn-move-room__icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.swal-move-room-popup {
+  border-radius: 22px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.move-room-sheet {
+  text-align: left;
+  padding: 4px 2px 0;
+}
+
+.move-room-sheet__guest {
+  background: #f5f4ef;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: grid;
+  gap: 3px;
+}
+
+.move-room-sheet__guest strong {
+  color: #1f2a24;
+  font-size: 15px;
+}
+
+.move-room-sheet__guest span {
+  color: rgba(31, 42, 36, 0.68);
+  font-size: 12.5px;
+}
+
+.move-room-sheet__from {
+  font-size: 13px;
+  color: rgba(31, 42, 36, 0.78);
+  margin: 8px 2px;
+}
+
+.move-room-sheet__hint {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(31, 42, 36, 0.62);
+  margin: 12px 2px 8px;
+}
+
+.move-room-sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 360px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.move-room-option {
+  border: 1px solid rgba(59, 122, 87, 0.22);
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 11px 10px;
+  min-height: 58px;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.move-room-option:hover {
+  background: rgba(59, 122, 87, 0.08);
+  border-color: rgba(59, 122, 87, 0.45);
+  transform: translateY(-1px);
+}
+
+.move-room-option:active {
+  transform: scale(0.98);
+}
+
+.move-room-option__num {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(59, 122, 87, 0.12);
+  color: #2f6f4e;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.move-room-option__name {
+  font-size: 12.5px;
+  color: #1f2a24;
+  line-height: 1.25;
+  font-weight: 700;
+}

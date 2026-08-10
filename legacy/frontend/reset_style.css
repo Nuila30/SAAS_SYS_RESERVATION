@@ -1,0 +1,66 @@
+/* =========================================================
+   ✅ LAYOUT FULL HEIGHT (App)
+   Objetivo: NO scroll en body, scroll solo en .calendar-grid
+========================================================= */
+
+/* Altura completa */
+html,
+body {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Body (solo app, no login) */
+body:not(.login-body) {
+  min-height: 100vh;
+  overflow: hidden; /* ✅ evita scroll del body */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* evita centrado vertical raro */
+}
+
+/* App ocupa alto visible (asumiendo padding: 20px en body) */
+body:not(.login-body) .app {
+  height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor del calendario en columna */
+body:not(.login-body) .calendar-container {
+  flex: 1;
+  min-height: 0; /* ✅ clave para que el hijo pueda scrollear */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grid: aquí va el scroll si hace falta */
+body:not(.login-body) .calendar-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto; /* ✅ scroll solo aquí */
+  padding: 16px;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+}
+
+/* Compactación UI */
+body:not(.login-body) .room-card {
+  height: 170px;
+}
+
+body:not(.login-body) .room-header {
+  font-size: 2.6rem;
+}
+
+body:not(.login-body) .calendar-header {
+  padding: 14px 18px;
+}
+
+body:not(.login-body) .controls {
+  margin-bottom: 8px;
+}
