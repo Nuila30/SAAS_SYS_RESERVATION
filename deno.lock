@@ -11,15 +11,45 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@neondatabase/serverless@^1.1.0",
         "npm:@netlify/functions@^5.3.0",
+        "npm:@types/node@24",
+        "npm:@types/pg@^8.15.5",
+        "npm:bcryptjs@^2.4.3",
+        "npm:cross-env@10",
         "npm:netlify-cli@^27.1.1",
+        "npm:pg@^8.16.3",
         "npm:typescript@^5.9.0",
         "npm:zod@4"
       ]
     },
     "members": {
       "apps/admin-web": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@eslint/js@9",
+            "npm:@saas/contracts@*",
+            "npm:@tanstack/react-query@^5.101.4",
+            "npm:@testing-library/jest-dom@6",
+            "npm:@testing-library/react@16",
+            "npm:@types/node@24",
+            "npm:@types/react-dom@^19.2.0",
+            "npm:@types/react@^19.2.0",
+            "npm:@vitejs/plugin-react@^6.0.5",
+            "npm:eslint-plugin-react-hooks@7",
+            "npm:eslint-plugin-react-refresh@0.4",
+            "npm:eslint@9",
+            "npm:globals@16",
+            "npm:react-dom@^19.2.0",
+            "npm:react-router@^8.3.0",
+            "npm:react@^19.2.0",
+            "npm:typescript-eslint@8",
+            "npm:typescript@^5.9.0",
+            "npm:vite@^8.2.1",
+            "npm:vitest@4"
+          ]
+        }
+      },
+      "apps/hotel-web": {
         "packageJson": {
           "dependencies": [
             "npm:@eslint/js@9",

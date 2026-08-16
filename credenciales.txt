@@ -1,0 +1,11 @@
+| Usuario            | Contraseña       | Tipo                      | Resultado esperado    |
+| ------------------ | ---------------- | ------------------------- | --------------------- |
+| `superadmin`       | `SaaSAdmin2026!` | Super Admin + Admin hotel | Acceso total          |
+| `adminhotel`       | `TestSaaS2026!`  | Administrador hotel       | Acceso total al hotel |
+| `recepcion`        | `TestSaaS2026!`  | Recepcionista             | Reservas              |
+| `recamarera`       | `TestSaaS2026!`  | Limpieza                  | Consulta / limpieza   |
+| `mantenimiento`    | `TestSaaS2026!`  | Mantenimiento             | Mantenimiento         |
+| `soporte`          | `TestSaaS2026!`  | Soporte SaaS              | Panel SaaS            |
+| `facturacion`      | `TestSaaS2026!`  | Facturación SaaS          | Panel SaaS            |
+| `usuarioinactivo`  | `TestSaaS2026!`  | Inactivo                  | Debe rechazar login   |
+| `usuariobloqueado` | `TestSaaS2026!`  | Bloqueado                 | Debe rechazar login   |

@@ -9,11 +9,14 @@
   ],
   "scripts": {
     "dev": "netlify dev --filter @saas/hotel-web",
-    "dev:hotel": "netlify dev --filter @saas/hotel-web",
-    "dev:admin": "netlify dev --filter @saas/admin-web",
+
+    "dev:hotel": "npm run dev --workspace @saas/hotel-web",
+    "dev:admin": "npm run dev --workspace @saas/admin-web",
+
     "build": "node scripts/build-app.mjs",
     "build:hotel": "cross-env APP_TARGET=hotel node scripts/build-app.mjs",
     "build:admin": "cross-env APP_TARGET=admin node scripts/build-app.mjs",
+
     "typecheck": "tsc --noEmit -p tsconfig.functions.json && npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
